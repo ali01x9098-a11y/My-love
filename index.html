@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Special Surprise For Asifa! ✨</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Courier New', Courier, monospace;
+      background-color: #faf6ee;
+      background-image: 
+        linear-gradient(rgba(214, 182, 182, 0.3) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(214, 182, 182, 0.3) 1px, transparent 1px);
+      background-size: 20px 20px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Aesthetic Blobs */
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      background: #e28f97;
+      border-radius: 43% 57% 70% 30% / 45% 45% 55% 55%;
+      opacity: 0.4;
+      z-index: -1;
+    }
+    body::before { top: -100px; left: -100px; }
+    body::after { bottom: -100px; right: -100px; }
+
+    .hidden { display: none !important; }
+
+    .container {
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      animation: pageTurn 0.5s ease-out;
+      z-index: 10;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: #9e4751;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    p {
+      font-size: 1.2rem;
+      color: #555;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .cat-img {
+      width: 180px;
+      height: 180px;
+      object-fit: contain;
+      margin-bottom: 20px;
+      border-radius: 15px;
+    }
+
+    .btn-container {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      background: #b55461;
+      color: white;
+      border: 2px solid #9e4751;
+      padding: 12px 35px;
+      font-size: 1.2rem;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 4px 0px #7a333d;
+      transition: all 0.1s ease;
+    }
+
+    .btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 0px 0px #7a333d;
+    }
+
+    /* Countdown Styling */
+    .countdown-number {
+      font-size: 6rem;
+      font-weight: bold;
+      color: #b55461;
+      text-shadow: 3px 3px 0px #fff;
+      animation: pulse 1s infinite;
+    }
+
+    /* Balloons Animation */
+    .balloon {
+      position: absolute;
+      width: 40px;
+      height: 50px;
+      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+      bottom: -60px;
+      opacity: 0.8;
+      animation: floatUp 4s linear infinite;
+      z-index: 2;
+    }
+    .balloon::after {
+      content: "🎈";
+      font-size: 2.5rem;
+      position: absolute;
+      top: 0; left: 0;
+    }
+
+    /* Crackers Effect */
+    .cracker {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      animation: explode 0.8s ease-out forwards;
+      z-index: 2;
+    }
+
+    /* Polaroid Layout */
+    .polaroid-gallery {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 25px 0;
+      flex-wrap: wrap;
+    }
+
+    .polaroid {
+      background: white;
+      padding: 10px 10px 25px 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      transform: rotate(-3deg);
+      width: 135px;
+      border: 1px solid #ddd;
+    }
+    .polaroid:nth-child(2) { transform: rotate(4deg); }
+
+    .polaroid img {
+      width: 115px;
+      height: 115px;
+      object-fit: cover;
+    }
+
+    /* Ultra Cute Girl-Aesthetic Letter */
+    .letter {
+      background: #fffdf5;
+      border: 2px dashed #e28f97;
+      padding: 20px;
+      border-radius: 15px;
+      text-align: left;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-top: 20px;
+      color: #444;
+      box-shadow: inset 0 0 10px rgba(226,143,151,0.1);
+      position: relative;
+    }
+    .letter::before {
+      content: "✍️💕";
+      position: absolute;
+      top: -12px; right: 15px;
+      background: #faf6ee;
+      padding: 0 5px;
+      font-size: 1.2rem;
+    }
+
+    @keyframes pageTurn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+    @keyframes floatUp {
+      0% { bottom: -60px; transform: translateX(0); }
+      50% { transform: translateX(30px); }
+      100% { bottom: 100vh; transform: translateX(-30px); }
+    }
+    @keyframes explode {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(15); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= PAGE 1 ================= -->
+  <div class="container" id="page1">
+    <img class="cat-img" src="https://media.tenor.com/w9N_8_N-M38AAAAi/cute-cat.gif" alt="Cute Cat">
+    <h1>HEY ASFA!!</h1>
+    <p>I made something really special for you.<br>Do you want to see? 🥺 👉👈</p>
+    <div class="btn-container">
+      <button class="btn" onclick="navigateTo('page3')">Yes</button>
+      <button class="btn" onclick="navigateTo('page2')">No</button>
+    </div>
+  </div>
+
+  <!-- ================= PAGE 2 ================= -->
+  <div class="container hidden" id="page2">
+    <img class="cat-img" src="https://media.tenor.com/0v5C8vU4W9AAAAAi/cat-angry.gif" alt="Angry Cat">
+    <h1>HOW DARE YOU! 😡</h1>
+    <p>Galti se 'No' dab gaya na? Chalo jaldi se achhe bachhon ki tarah wapas jao!</p>
+    <div class="btn-container">
+      <button class="btn" onclick="navigateTo('page1')">Go back 🥺</button>
+    </div>
+  </div>
+
+  <!-- ================= PAGE 3 ================= -->
+  <div class="container hidden" id="page3">
+    <img class="cat-img" src="https://media.tenor.com/On7byH3rH7AAAAAi/loading-cat.gif" alt="Happy Cat">
+    <h1>That's a good gurlyyy 💋</h1>
+    <p>Aapne sahi option chuna! Ab aapke liye ek cute sa gift hai...</p>
+    <div class="btn-container">
+      <button class="btn" onclick="navigateTo('page4')">Open Gift 🎁</button>
+    </div>
+  </div>
+
+  <!-- ================= PAGE 4 ================= -->
+  <div class="container hidden" id="page4">
+    <img class="cat-img" src="https://media.tenor.com/y2b81QfTjjoAAAAi/cute-cat-chocolate.gif" alt="Cat Eating Chocolate">
+    <h1>Here's a Gift For You! 🍫✨</h1>
+    <p>Aapke liye bohot saari virtual chocolates aur ek cute si cat! Badle mein mujhe ek badi waali party chahiye haan? 😉</p>
+    <div class="btn-container">
+      <button class="btn" onclick="startCountdown()">Next 👉</button>
+    </div>
+  </div>
+
+  <!-- ================= PAGE 5 (COUNTDOWN) ================= -->
+  <div class="container hidden" id="page5">
+    <h1 style="font-size: 1.8rem;">HOLD YOUR BREATH... 💖</h1>
+    <div class="countdown-number" id="count">10</div>
+    <p style="margin-top: 20px; font-style: italic; color: #b55461;">Something beautiful is coming!</p>
+  </div>
+
+  <!-- ================= PAGE 6 (FINAL SURPRISE) ================= -->
+  <div class="container hidden" id="page6">
+    <img class="cat-img" src="https://media.tenor.com/Y_IorC6unm8AAAAi/birthday-cake-bday.gif" alt="Bday Cat">
+    <h1>HAPPY BIRTHDAY ASIFA! 🎂❤️</h1>
+    <p>You are my favorite notification, my absolute favorite person. Stay cute, stay happy, and stay mine forever! 🧸🌸</p>
+
+    <div class="polaroid-gallery">
+      <div class="polaroid">
+        <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=300" alt="Pic 1">
+      </div>
+      <div class="polaroid">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=300" alt="Pic 2">
+      </div>
+    </div>
+
+    <!-- Aesthetic Letter for Asifa -->
+    <div class="letter">
+      <strong>Dear Asifa, 🌸 ✨</strong><br><br>
+      Aapki smile na... sach mein poori duniya mein sabse pyaari aur precious hai. Aap jab hansti ho toh sab kuch bohot sukoon bhara lagta hai. I just want to thank you for being such a beautiful part of my life. <br><br>
+      Iss special din par main wish karta hoon ki aapko duniya ki har khushi mile, aapke saare aesthetic dreams poore hon, aur aap hamesha aisi hi cute aur chill raho. May this year bring endless laughter, soft moments, and love to your beautiful heart. Happy Birthday, my fav girl! 🎂🎀💞
+    </div>
+  </div>
+
+  <script>
+    let balloonInterval;
+    let crackerInterval;
+
+    function navigateTo(pageId) {
+      document.querySelectorAll('.container').forEach(container => {
+        container.classList.add('hidden');
+      });
+      document.getElementById(pageId).classList.remove('hidden');
+    }
+
+    function startCountdown() {
+      navigateTo('page5');
+      let currentCount = 10;
+      const countDisplay = document.getElementById('count');
+
+      // Start Non-stop Balloons and Crackers
+      balloonInterval = setInterval(createBalloon, 300);
+      crackerInterval = setInterval(createCracker, 400);
+
+      const timer = setInterval(() => {
+        currentCount--;
+        countDisplay.textContent = currentCount;
+
+        if (currentCount <= 0) {
+          clearInterval(timer);
+          clearInterval(balloonInterval);
+          clearInterval(crackerInterval);
+          // Remove leftover elements smoothly
+          document.querySelectorAll('.balloon, .cracker').forEach(e => e.remove());
+          navigateTo('page6');
+        }
+      }, 1000);
+    }
+
+    function createBalloon() {
+      const balloon = document.createElement('div');
+      balloon.classList.add('balloon');
+      balloon.style.left = Math.random() * 90 + 'vw';
+      // Randomize animation speed a bit
+      balloon.style.animationDuration = (Math.random() * 2 + 3) + 's';
+      document.body.appendChild(balloon);
+      setTimeout(() => balloon.remove(), 4000);
+    }
+
+    function createCracker() {
+      const cracker = document.createElement('div');
+      cracker.classList.add('cracker');
+      cracker.style.left = Math.random() * 100 + 'vw';
+      cracker.style.top = Math.random() * 60 + 'vh';
+      
+      const colors = ['#ff4757', '#2ed573', '#1e90ff', '#ffa502', '#e84393', '#fff'];
+      cracker.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      cracker.style.boxShadow = `0 0 10px 5px ${cracker.style.backgroundColor}`;
+
+      document.body.appendChild(cracker);
+      setTimeout(() => cracker.remove(), 800);
+    }
+  </script>
+</body>
+</html>
